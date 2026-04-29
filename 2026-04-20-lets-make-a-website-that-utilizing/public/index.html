@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TraceLink</title>
+    <link rel="preconnect" href="https://unpkg.com" />
+    <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.3.2/dist/maplibre-gl.css" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Shared live location</p>
+          <h1>TraceLink keeps invited people visible on one private map.</h1>
+          <p class="lede">
+            One person creates a server and gets a verification code. Anyone who enters that code can join and see the
+            live location of everyone else in the room.
+          </p>
+          <div class="hero-note">
+            <strong>Consent matters:</strong> this prototype is built for invited, code-based sharing. Every member can
+            leave the room at any time.
+          </div>
+        </div>
+
+        <div class="entry-panel" id="entry-panel">
+          <div class="tabs">
+            <button class="tab active" data-mode="create" type="button">Create server</button>
+            <button class="tab" data-mode="join" type="button">Join server</button>
+          </div>
+
+          <form id="create-form" class="form active">
+            <label>
+              Display name
+              <input name="name" maxlength="40" placeholder="Alex" required />
+            </label>
+            <button type="submit">Create private server</button>
+          </form>
+
+          <form id="join-form" class="form">
+            <label>
+              Display name
+              <input name="name" maxlength="40" placeholder="Taylor" required />
+            </label>
+            <label>
+              Verification code
+              <input name="code" inputmode="numeric" maxlength="6" placeholder="381204" required />
+            </label>
+            <button type="submit">Join with code</button>
+          </form>
+
+          <div class="browser-actions">
+            <a id="open-browser-link" class="external-link" href="http://localhost:3000" target="_blank" rel="noopener noreferrer">
+              Open this site in another browser
+            </a>
+            <button id="copy-page-link" class="ghost" type="button">Copy page link</button>
+          </div>
+          <p class="status" id="entry-status">Location sharing begins after you allow browser geolocation access.</p>
+        </div>
+      </section>
+
+      <section class="app hidden" id="app-shell">
+        <aside class="sidebar">
+          <div class="room-card">
+            <p class="eyebrow">Server code</p>
+            <div class="code-row">
+              <span id="room-code">------</span>
+              <button id="copy-code" class="ghost" type="button">Copy</button>
+            </div>
+            <p class="muted">Share this code with the other device you want to invite.</p>
+            <div class="browser-actions room-actions">
+              <a id="open-browser-link-room" class="external-link" href="http://localhost:3000" target="_blank" rel="noopener noreferrer">
+                Open site in another browser
+              </a>
+              <button id="copy-browser-link-room" class="ghost" type="button">Copy site link</button>
+            </div>
+          </div>
+
+          <div class="room-card">
+            <div class="stack-row">
+              <div>
+                <p class="eyebrow">You</p>
+                <h2 id="self-name">Member</h2>
+              </div>
+              <button id="leave-room" class="danger" type="button">Leave</button>
+            </div>
+            <p id="location-status" class="status">Waiting to start location updates...</p>
+          </div>
+
+          <div class="room-card">
+            <div class="stack-row">
+              <div>
+                <p class="eyebrow">Members</p>
+                <h2 id="member-count">0 online</h2>
+              </div>
+            </div>
+            <div id="member-list" class="member-list"></div>
+          </div>
+        </aside>
+
+        <main class="map-panel">
+          <div class="map-toolbar">
+            <div>
+              <p class="eyebrow">Live map</p>
+              <h2 id="focus-title">Waiting for location data</h2>
+            </div>
+            <button id="fit-members" class="ghost" type="button">Fit all members</button>
+          </div>
+          <div id="map"></div>
+          <div class="detail-bar" id="detail-bar">
+            Live coordinates, accuracy, and last update time appear here as members share their position.
+          </div>
+        </main>
+      </section>
+    </div>
+
+    <script src="https://unpkg.com/maplibre-gl@4.3.2/dist/maplibre-gl.js"></script>
+    <script src="/app.js" type="module"></script>
+  </body>
+  </html>
